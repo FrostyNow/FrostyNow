@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate minimal light/dark GitHub stats SVG cards without external dependencies."""
+"""Generate minimal light/dark GitHub stats SVG cards with a 12-month activity chart."""
 
 from __future__ import annotations
 
@@ -8,7 +8,6 @@ import html
 import json
 import os
 import pathlib
-import urllib.error
 import urllib.request
 
 USERNAME = os.environ.get("GH_USERNAME", "FrostyNow")
@@ -38,6 +37,12 @@ query($login: String!) {
     contributionsCollection {
       contributionCalendar {
         totalContributions
+        weeks {
+          contributionDays {
+            date
+            contributionCount
+          }
+        }
       }
       totalCommitContributions
       restrictedContributionsCount
@@ -54,7 +59,11 @@ THEMES = {
         "muted": "#656d76",
         "value": "#1f2328",
         "divider": "#e8ecef",
+        "grid": "#eff2f5",
         "accent": "#0969da",
+        "bar": "#9cc3f5",
+        "bar_zero": "#eaeef2",
+        "bar_peak": "#0969da",
     },
     "dark": {
         "bg": "#0d1117",
@@ -63,9 +72,45 @@ THEMES = {
         "muted": "#8b949e",
         "value": "#e6edf3",
         "divider": "#21262d",
+        "grid": "#1c2128",
         "accent": "#58a6ff",
+        "bar": "#1f6feb",
+        "bar_zero": "#21262d",
+        "bar_peak": "#58a6ff",
     },
 }
+
+MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def aggregate_last_12_months(weeks: list[dict]) -> list[tuple[str, int]]:
+    """Aggregate daily contribution counts into the most recent 12 calendar months."""
+    totals: dict[tuple[int, int], int] = {}
+    latest_date: dt.date | None = None
+
+    for week in weeks:
+        for day in week.get("contributionDays", []):
+            d = dt.date.fromisoformat(day["date"])
+            key = (d.year, d.month)
+            totals[key] = totals.get(key, 0) + int(day["contributionCount"])
+            if latest_date is None or d > latest_date:
+                latest_date = d
+
+    if latest_date is None:
+        latest_date = dt.datetime.now(dt.timezone.utc).date()
+
+    # Build ordered list of the 12 months ending at latest_date's month.
+    year, month = latest_date.year, latest_date.month
+    keys: list[tuple[int, int]] = []
+    for _ in range(12):
+        keys.append((year, month))
+        month -= 1
+        if month == 0:
+            month = 12
+            year -= 1
+    keys.reverse()
+
+    return [(MONTH_NAMES[m - 1], totals.get((y, m), 0)) for y, m in keys]
 
 
 def fetch_graphql_stats() -> dict:
@@ -93,13 +138,15 @@ def fetch_graphql_stats() -> dict:
 
     user = data["data"]["user"]
     contrib = user["contributionsCollection"]
+    calendar = contrib["contributionCalendar"]
     stars = sum(node["stargazerCount"] for node in user["repositories"]["nodes"])
     commits = contrib["totalCommitContributions"] + contrib["restrictedContributionsCount"]
 
     return {
         "login": user["login"],
         "since": user["createdAt"][:4],
-        "contributions": contrib["contributionCalendar"]["totalContributions"],
+        "contributions": calendar["totalContributions"],
+        "monthly": aggregate_last_12_months(calendar.get("weeks", [])),
         "commits": commits,
         "prs": user["pullRequests"]["totalCount"],
         "issues": user["issues"]["totalCount"],
@@ -128,6 +175,7 @@ def fetch_rest_fallback() -> dict:
         "login": user["login"],
         "since": user["created_at"][:4],
         "contributions": None,
+        "monthly": [],
         "commits": None,
         "prs": None,
         "issues": None,
@@ -144,13 +192,72 @@ def fmt(value: int | None) -> str:
     return f"{value:,}"
 
 
+def render_bar_chart(monthly: list[tuple[str, int]], t: dict, font: str, mono: str) -> str:
+    if not monthly:
+        return ""
+
+    chart_x = 24
+    chart_w = 512
+    chart_top = 154
+    chart_h = 68
+    chart_bottom = chart_top + chart_h
+    mid_y = chart_top + chart_h / 2
+
+    max_val = max((count for _, count in monthly), default=0)
+    scale_max = max(max_val, 1)
+
+    n = len(monthly)
+    slot_w = chart_w / n
+    bar_w = 24
+
+    parts = [
+        f'  <text x="{chart_x}" y="132" font-family="{font}" font-size="11.5" font-weight="600" fill="{t["muted"]}">Monthly contributions</text>',
+        f'  <line x1="{chart_x}" y1="{mid_y:.1f}" x2="{chart_x + chart_w}" y2="{mid_y:.1f}" stroke="{t["grid"]}" stroke-width="1" stroke-dasharray="3,3" />',
+        f'  <line x1="{chart_x}" y1="{chart_bottom}" x2="{chart_x + chart_w}" y2="{chart_bottom}" stroke="{t["divider"]}" stroke-width="1" />',
+    ]
+
+    for idx, (label, count) in enumerate(monthly):
+        cx = chart_x + idx * slot_w + slot_w / 2
+        bx = cx - bar_w / 2
+
+        if count == 0:
+            bh = 3.0
+            by = chart_bottom - bh
+            fill = t["bar_zero"]
+        else:
+            bh = max(4.0, (count / scale_max) * chart_h)
+            by = chart_bottom - bh
+            fill = t["bar_peak"] if count == max_val else t["bar"]
+
+        parts.append(
+            f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w}" height="{bh:.1f}" rx="3" fill="{fill}">'
+            f"<title>{html.escape(label)}: {count:,}</title></rect>"
+        )
+        parts.append(
+            f'  <text x="{cx:.1f}" y="{chart_bottom + 15}" text-anchor="middle" '
+            f'font-family="{mono}" font-size="10" fill="{t["muted"]}">{html.escape(label)}</text>'
+        )
+
+        # Label peak value right above the tallest bar.
+        if max_val > 0 and count == max_val:
+            label_y = max(chart_top - 4, by - 5)
+            parts.append(
+                f'  <text x="{cx:.1f}" y="{label_y:.1f}" text-anchor="middle" '
+                f'font-family="{mono}" font-size="10" font-weight="600" fill="{t["accent"]}">{count:,}</text>'
+            )
+
+    return "\n".join(parts)
+
+
 def render_svg(stats: dict, theme_name: str) -> str:
     t = THEMES[theme_name]
     login = html.escape(stats["login"])
     since = html.escape(stats["since"])
     updated = html.escape(stats["updated"])
 
-    # Keep the layout compact and easy to scan.
+    font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+    mono = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
+
     if stats["contributions"] is not None:
         cells = [
             ("Contributions (1y)", fmt(stats["contributions"])),
@@ -166,34 +273,34 @@ def render_svg(stats: dict, theme_name: str) -> str:
             ("Member Since", since),
         ]
 
-    # 2x2 grid positions
-    positions = [
-        (24, 68),
-        (236, 68),
-        (24, 114),
-        (236, 114),
-    ]
-
-    font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-    mono = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
-
-    cell_nodes = []
-    for (x, y), (label, val) in zip(positions, cells):
-        cell_nodes.append(
-            f'  <text x="{x}" y="{y}" font-family="{font}" font-size="11.5" '
+    metric_xs = [24, 164, 294, 424]
+    metric_nodes = []
+    for x, (label, val) in zip(metric_xs, cells):
+        metric_nodes.append(
+            f'  <text x="{x}" y="70" font-family="{font}" font-size="11.5" '
             f'fill="{t["muted"]}">{html.escape(label)}</text>\n'
-            f'  <text x="{x}" y="{y + 20}" font-family="{mono}" font-size="16" '
+            f'  <text x="{x}" y="92" font-family="{mono}" font-size="18" '
             f'font-weight="600" fill="{t["value"]}">{html.escape(val)}</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="440" height="162" viewBox="0 0 440 162" role="img" aria-label="{login} GitHub stats">
-  <rect x="0.5" y="0.5" width="439" height="161" rx="8" fill="{t['bg']}" stroke="{t['border']}" />
+    monthly = stats.get("monthly") or []
+    has_chart = len(monthly) > 0
+    height = 264 if has_chart else 128
+    chart_svg = ""
+    if has_chart:
+        chart_svg = (
+            f'\n  <line x1="24" y1="110" x2="536" y2="110" stroke="{t["divider"]}" stroke-width="1" />\n'
+            + render_bar_chart(monthly, t, font, mono)
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="560" height="{height}" viewBox="0 0 560 {height}" role="img" aria-label="{login} GitHub stats">
+  <rect x="0.5" y="0.5" width="559" height="{height - 1}" rx="8" fill="{t['bg']}" stroke="{t['border']}" />
   <circle cx="28" cy="28" r="4" fill="{t['accent']}" />
   <text x="40" y="32" font-family="{font}" font-size="14" font-weight="600" fill="{t['title']}">{login}</text>
-  <text x="416" y="32" text-anchor="end" font-family="{mono}" font-size="11" fill="{t['muted']}">since {since}</text>
-  <line x1="24" y1="48" x2="416" y2="48" stroke="{t['divider']}" stroke-width="1" />
-{chr(10).join(cell_nodes)}
-  <text x="416" y="149" text-anchor="end" font-family="{mono}" font-size="10" fill="{t['muted']}">updated {updated}</text>
+  <text x="536" y="32" text-anchor="end" font-family="{mono}" font-size="11" fill="{t['muted']}">since {since}</text>
+  <line x1="24" y1="48" x2="536" y2="48" stroke="{t['divider']}" stroke-width="1" />
+{chr(10).join(metric_nodes)}{chart_svg}
+  <text x="536" y="{height - 10}" text-anchor="end" font-family="{mono}" font-size="10" fill="{t['muted']}">updated {updated}</text>
 </svg>
 """
 
