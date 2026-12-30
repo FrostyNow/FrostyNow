@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="162" viewBox="0 0 440 162" role="img" aria-label="FrostyNow GitHub stats">
+  <rect x="0.5" y="0.5" width="439" height="161" rx="8" fill="#ffffff" stroke="#d0d7de" />
+  <circle cx="28" cy="28" r="4" fill="#0969da" />
+  <text x="40" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2328">FrostyNow</text>
+  <text x="416" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#656d76">since 2015</text>
+  <line x1="24" y1="48" x2="416" y2="48" stroke="#e8ecef" stroke-width="1" />
+  <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">Contributions (1y)</text>
+  <text x="24" y="88" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#1f2328">505</text>
+  <text x="236" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">Stars</text>
+  <text x="236" y="88" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#1f2328">11</text>
+  <text x="24" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">Repositories</text>
+  <text x="24" y="134" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#1f2328">10</text>
+  <text x="236" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">Pull Requests</text>
+  <text x="236" y="134" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#1f2328">40</text>
+  <text x="416" y="149" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#656d76">updated 2026-12-30</text>
+</svg>
