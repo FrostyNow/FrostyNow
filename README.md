@@ -55,17 +55,17 @@ Paradox Interactive의 하츠 오브 아이언 4 공식 한국어 현지화 작�
 **Languages**
 
 ![GLua](https://img.shields.io/badge/GLua-2C2D72?style=flat-square&logo=lua&logoColor=white)
-![HOI4](https://img.shields.io/badge/HOI4%20(Paradox%20Script)-3C4043?style=flat-square)
+![HOI4](https://img.shields.io/badge/HOI4%20(Paradox%20Script)-3C4043?style=flat-square&logo=paradoxinteractive&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Markdown](https://img.shields.io/badge/Markdown-000000?style=flat-square&logo=markdown&logoColor=white)
 
 **Tools**
 
-![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=flat-square)
+![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xNy41IDEuNUw5IDkuMyAzLjkgNS40IDIgNi41djExbDEuOSAxLjFMOSAxNC43bDguNSA3LjhMMjIgMjAuM1YzLjdMMTcuNSAxLjV6bTAgMTYuNEwxMS43IDEybDUuOC01Ljl2MTEuOHoiLz48L3N2Zz4%3D)
 ![GitHub Desktop](https://img.shields.io/badge/GitHub%20Desktop-181717?style=flat-square&logo=github&logoColor=white)
-![OpenCode](https://img.shields.io/badge/OpenCode-222222?style=flat-square)
+![OpenCode](https://img.shields.io/badge/OpenCode-222222?style=flat-square&logo=opencode&logoColor=white)
 ![Blender](https://img.shields.io/badge/Blender-E87D0D?style=flat-square&logo=blender&logoColor=white)
-[![ParaTranz](https://img.shields.io/badge/ParaTranz-2B6CB0?style=flat-square)](https://paratranz.cn/users/20845)
+[![ParaTranz](https://img.shields.io/badge/ParaTranz-2B6CB0?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDhsNiA2Ii8%2BPHBhdGggZD0iTTQgMTRsNi02IDItMyIvPjxwYXRoIGQ9Ik0yIDVoMTIiLz48cGF0aCBkPSJNNyAyaDEiLz48cGF0aCBkPSJNMjIgMjJsLTUtMTAtNSAxMCIvPjxwYXRoIGQ9Ik0xNCAxOGg2Ii8%2BPC9zdmc%2B)](https://paratranz.cn/users/20845)
 
 <br />
 
