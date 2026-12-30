@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate minimal light/dark GitHub stats SVG cards with a 12-month activity chart."""
+"""Generate minimal light/dark SVG profile cards with GitHub + ParaTranz stats."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import pathlib
 import urllib.request
 
 USERNAME = os.environ.get("GH_USERNAME", "FrostyNow")
+PARATRANZ_UID = os.environ.get("PARATRANZ_UID", "20845")
 TOKEN = os.environ.get("STATS_TOKEN") or os.environ.get("GITHUB_TOKEN")
 OUT_DIR = pathlib.Path(__file__).resolve().parent.parent / "assets"
 
@@ -64,6 +65,9 @@ THEMES = {
         "bar": "#9cc3f5",
         "bar_zero": "#eaeef2",
         "bar_peak": "#0969da",
+        "pt_translated": "#2da44e",
+        "pt_edited": "#bf8700",
+        "pt_reviewed": "#8250df",
     },
     "dark": {
         "bg": "#0d1117",
@@ -77,6 +81,9 @@ THEMES = {
         "bar": "#1f6feb",
         "bar_zero": "#21262d",
         "bar_peak": "#58a6ff",
+        "pt_translated": "#3fb950",
+        "pt_edited": "#d29922",
+        "pt_reviewed": "#a371f7",
     },
 }
 
@@ -99,7 +106,6 @@ def aggregate_last_12_months(weeks: list[dict]) -> list[tuple[str, int]]:
     if latest_date is None:
         latest_date = dt.datetime.now(dt.timezone.utc).date()
 
-    # Build ordered list of the 12 months ending at latest_date's month.
     year, month = latest_date.year, latest_date.month
     keys: list[tuple[int, int]] = []
     for _ in range(12):
@@ -186,6 +192,25 @@ def fetch_rest_fallback() -> dict:
     }
 
 
+def fetch_paratranz_stats() -> dict | None:
+    """Fetch public translation stats from ParaTranz API."""
+    if not PARATRANZ_UID:
+        return None
+    req = urllib.request.Request(
+        f"https://paratranz.cn/api/users/{PARATRANZ_UID}",
+        headers={"User-Agent": f"{USERNAME}-stats-card"},
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    return {
+        "uid": str(data.get("id", PARATRANZ_UID)),
+        "since": str(data.get("createdAt", ""))[:4] or "2021",
+        "translated": int(data.get("translated", 0)),
+        "edited": int(data.get("edited", 0)),
+        "reviewed": int(data.get("reviewed", 0)),
+    }
+
+
 def fmt(value: int | None) -> str:
     if value is None:
         return "—"
@@ -238,7 +263,6 @@ def render_bar_chart(monthly: list[tuple[str, int]], t: dict, font: str, mono: s
             f'font-family="{mono}" font-size="10" fill="{t["muted"]}">{html.escape(label)}</text>'
         )
 
-        # Label peak value right above the tallest bar.
         if max_val > 0 and count == max_val:
             label_y = max(chart_top - 4, by - 5)
             parts.append(
@@ -249,7 +273,49 @@ def render_bar_chart(monthly: list[tuple[str, int]], t: dict, font: str, mono: s
     return "\n".join(parts)
 
 
-def render_svg(stats: dict, theme_name: str) -> str:
+def render_paratranz_section(pt: dict, top_y: int, t: dict, font: str, mono: str) -> str:
+    bar_x = 24
+    bar_w = 512
+    bar_y = top_y + 82
+    bar_h = 8
+
+    translated = pt["translated"]
+    edited = pt["edited"]
+    reviewed = pt["reviewed"]
+    total = max(translated + edited + reviewed, 1)
+
+    gap = 2
+    usable_w = bar_w - gap * 2
+    w_tr = usable_w * (translated / total)
+    w_ed = usable_w * (edited / total)
+    w_rv = max(0.0, usable_w - w_tr - w_ed)
+
+    x_tr = bar_x
+    x_ed = x_tr + w_tr + gap
+    x_rv = x_ed + w_ed + gap
+
+    return "\n".join(
+        [
+            f'  <line x1="24" y1="{top_y}" x2="536" y2="{top_y}" stroke="{t["divider"]}" stroke-width="1" />',
+            f'  <text x="24" y="{top_y + 24}" font-family="{font}" font-size="11.5" font-weight="600" fill="{t["muted"]}">ParaTranz Localization</text>',
+            f'  <text x="536" y="{top_y + 24}" text-anchor="end" font-family="{mono}" font-size="10.5" fill="{t["muted"]}">uid {html.escape(pt["uid"])} · since {html.escape(pt["since"])}</text>',
+            f'  <circle cx="28" cy="{top_y + 46}" r="3.5" fill="{t["pt_translated"]}" />',
+            f'  <text x="38" y="{top_y + 50}" font-family="{font}" font-size="11.5" fill="{t["muted"]}">Translated</text>',
+            f'  <text x="24" y="{top_y + 70}" font-family="{mono}" font-size="16" font-weight="600" fill="{t["value"]}">{translated:,}</text>',
+            f'  <circle cx="198" cy="{top_y + 46}" r="3.5" fill="{t["pt_edited"]}" />',
+            f'  <text x="208" y="{top_y + 50}" font-family="{font}" font-size="11.5" fill="{t["muted"]}">Edited</text>',
+            f'  <text x="194" y="{top_y + 70}" font-family="{mono}" font-size="16" font-weight="600" fill="{t["value"]}">{edited:,}</text>',
+            f'  <circle cx="368" cy="{top_y + 46}" r="3.5" fill="{t["pt_reviewed"]}" />',
+            f'  <text x="378" y="{top_y + 50}" font-family="{font}" font-size="11.5" fill="{t["muted"]}">Reviewed</text>',
+            f'  <text x="364" y="{top_y + 70}" font-family="{mono}" font-size="16" font-weight="600" fill="{t["value"]}">{reviewed:,}</text>',
+            f'  <rect x="{x_tr:.1f}" y="{bar_y}" width="{w_tr:.1f}" height="{bar_h}" rx="3" fill="{t["pt_translated"]}"><title>Translated: {translated:,}</title></rect>',
+            f'  <rect x="{x_ed:.1f}" y="{bar_y}" width="{w_ed:.1f}" height="{bar_h}" rx="3" fill="{t["pt_edited"]}"><title>Edited: {edited:,}</title></rect>',
+            f'  <rect x="{x_rv:.1f}" y="{bar_y}" width="{w_rv:.1f}" height="{bar_h}" rx="3" fill="{t["pt_reviewed"]}"><title>Reviewed: {reviewed:,}</title></rect>',
+        ]
+    )
+
+
+def render_svg(stats: dict, paratranz: dict | None, theme_name: str) -> str:
     t = THEMES[theme_name]
     login = html.escape(stats["login"])
     since = html.escape(stats["since"])
@@ -285,21 +351,29 @@ def render_svg(stats: dict, theme_name: str) -> str:
 
     monthly = stats.get("monthly") or []
     has_chart = len(monthly) > 0
-    height = 264 if has_chart else 128
-    chart_svg = ""
+    cursor_y = 248 if has_chart else 112
+
+    extra_sections = []
     if has_chart:
-        chart_svg = (
-            f'\n  <line x1="24" y1="110" x2="536" y2="110" stroke="{t["divider"]}" stroke-width="1" />\n'
+        extra_sections.append(
+            f'  <line x1="24" y1="110" x2="536" y2="110" stroke="{t["divider"]}" stroke-width="1" />\n'
             + render_bar_chart(monthly, t, font, mono)
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="560" height="{height}" viewBox="0 0 560 {height}" role="img" aria-label="{login} GitHub stats">
+    if paratranz is not None:
+        extra_sections.append(render_paratranz_section(paratranz, cursor_y, t, font, mono))
+        cursor_y += 108
+
+    height = cursor_y + 22
+    extra_svg = ("\n" + "\n".join(extra_sections)) if extra_sections else ""
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="560" height="{height}" viewBox="0 0 560 {height}" role="img" aria-label="{login} GitHub and ParaTranz stats">
   <rect x="0.5" y="0.5" width="559" height="{height - 1}" rx="8" fill="{t['bg']}" stroke="{t['border']}" />
   <circle cx="28" cy="28" r="4" fill="{t['accent']}" />
   <text x="40" y="32" font-family="{font}" font-size="14" font-weight="600" fill="{t['title']}">{login}</text>
   <text x="536" y="32" text-anchor="end" font-family="{mono}" font-size="11" fill="{t['muted']}">since {since}</text>
   <line x1="24" y1="48" x2="536" y2="48" stroke="{t['divider']}" stroke-width="1" />
-{chr(10).join(metric_nodes)}{chart_svg}
+{chr(10).join(metric_nodes)}{extra_svg}
   <text x="536" y="{height - 10}" text-anchor="end" font-family="{mono}" font-size="10" fill="{t['muted']}">updated {updated}</text>
 </svg>
 """
@@ -312,9 +386,15 @@ def main() -> None:
         print(f"GraphQL fetch failed ({exc}); falling back to public REST API.")
         stats = fetch_rest_fallback()
 
+    paratranz: dict | None = None
+    try:
+        paratranz = fetch_paratranz_stats()
+    except Exception as exc:
+        print(f"ParaTranz fetch failed ({exc}); skipping ParaTranz section.")
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for name in ("light", "dark"):
-        svg = render_svg(stats, name)
+        svg = render_svg(stats, paratranz, name)
         out_path = OUT_DIR / f"stats-{name}.svg"
         out_path.write_text(svg, encoding="utf-8")
         print(f"Wrote {out_path}")
