@@ -52,11 +52,15 @@ Paradox Interactive의 하츠 오브 아이언 4 공식 한국어 현지화 작�
 
 <br />
 
-**Languages & Tools**
+**Languages**
 
 ![GLua](https://img.shields.io/badge/GLua-2C2D72?style=flat-square&logo=lua&logoColor=white)
 ![HOI4](https://img.shields.io/badge/HOI4%20(Paradox%20Script)-3C4043?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Markdown](https://img.shields.io/badge/Markdown-000000?style=flat-square&logo=markdown&logoColor=white)
+
+**Tools**
+
 ![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=flat-square)
 ![GitHub Desktop](https://img.shields.io/badge/GitHub%20Desktop-181717?style=flat-square&logo=github&logoColor=white)
 ![OpenCode](https://img.shields.io/badge/OpenCode-222222?style=flat-square)
