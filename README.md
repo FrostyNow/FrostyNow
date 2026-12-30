@@ -24,6 +24,32 @@ Paradox Interactive의 하츠 오브 아이언 4 공식 한국어 현지화 작�
 제1차 세계대전을 다루는 <em>The Great War Redux</em> 모드의 리드 개발 및 공식 한국어 패치·서브모드 관리를 맡고 있습니다.
 </details>
 
+---
+
+Amateur developer from South Korea who loves games and history.  
+I mostly do game modding as a hobby and enjoy building small workflows for everyday tasks.  
+I majored in history education and care about bringing edtech into the classroom. As a part-time lecturer at several middle and high schools, I ran lessons using historical simulation games and primary source analysis.
+
+**What I've worked on**
+
+<details>
+<summary>Garry's Mod roleplay server development & operation</summary>
+<br />
+Built and modified Lua (GLua) roleplay schemas and plugins on the Helix and Catherine frameworks, and ran servers.
+</details>
+
+<details>
+<summary>Hearts of Iron IV official Korean localization contributor</summary>
+<br />
+Contributed to Paradox Interactive's official Korean localization for Hearts of Iron IV.
+</details>
+
+<details>
+<summary>Hearts of Iron IV: The Great War Redux lead developer</summary>
+<br />
+Lead developer of <em>The Great War Redux</em> (a WWI overhaul mod), also maintaining its official Korean localization and sub-mods.
+</details>
+
 <br />
 
 <picture>
