@@ -1,16 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="162" viewBox="0 0 440 162" role="img" aria-label="FrostyNow GitHub stats">
-  <rect x="0.5" y="0.5" width="439" height="161" rx="8" fill="#0d1117" stroke="#30363d" />
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="264" viewBox="0 0 560 264" role="img" aria-label="FrostyNow GitHub stats">
+  <rect x="0.5" y="0.5" width="559" height="263" rx="8" fill="#0d1117" stroke="#30363d" />
   <circle cx="28" cy="28" r="4" fill="#58a6ff" />
   <text x="40" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">FrostyNow</text>
-  <text x="416" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b949e">since 2015</text>
-  <line x1="24" y1="48" x2="416" y2="48" stroke="#21262d" stroke-width="1" />
-  <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">Contributions (1y)</text>
-  <text x="24" y="88" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#e6edf3">505</text>
-  <text x="236" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">Stars</text>
-  <text x="236" y="88" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#e6edf3">14</text>
-  <text x="24" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">Repositories</text>
-  <text x="24" y="134" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#e6edf3">20</text>
-  <text x="236" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">Pull Requests</text>
-  <text x="236" y="134" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#e6edf3">70</text>
-  <text x="416" y="149" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#8b949e">updated 2026-12-30</text>
+  <text x="536" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b949e">since 2015</text>
+  <line x1="24" y1="48" x2="536" y2="48" stroke="#21262d" stroke-width="1" />
+  <text x="24" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">Contributions (1y)</text>
+  <text x="24" y="92" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#e6edf3">507</text>
+  <text x="164" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">Stars</text>
+  <text x="164" y="92" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#e6edf3">14</text>
+  <text x="294" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">Repositories</text>
+  <text x="294" y="92" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#e6edf3">20</text>
+  <text x="424" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">Pull Requests</text>
+  <text x="424" y="92" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#e6edf3">70</text>
+  <line x1="24" y1="110" x2="536" y2="110" stroke="#21262d" stroke-width="1" />
+  <text x="24" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#8b949e">Monthly contributions</text>
+  <line x1="24" y1="188.0" x2="536" y2="188.0" stroke="#1c2128" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="24" y1="222" x2="536" y2="222" stroke="#21262d" stroke-width="1" />
+  <rect x="33.3" y="154.0" width="24" height="68.0" rx="3" fill="#58a6ff"><title>Jan: 282</title></rect>
+  <text x="45.3" y="237" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#8b949e">Jan</text>
+  <text x="45.3" y="150.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#58a6ff">282</text>
+  <rect x="76.0" y="212.1" width="24" height="9.9" rx="3" fill="#1f6feb"><title>Feb: 41</title></rect>
+  <text x="88.0" y="237" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#8b949e">Feb</text>
+  <rect x="118.7" y="218.0" width="24" height="4.0" rx="3" fill="#1f6feb"><title>Mar: 1</title></rect>
+  <text x="130.7" y="237" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#8b949e">Mar</text>
+  <rect x="161.3" y="218.0" width="24" height="4.0" rx="3" fill="#1f6feb"><title>Apr: 14</title></rect>
+  <text x="173.3" y="237" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#8b949e">Apr</text>
+  <rect x="204.0" y="218.0" width="24" height="4.0" rx="3" fill="#1f6feb"><title>May: 3</title></rect>
+  <text x="216.0" y="237" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#8b949e">May</text>
+  <rect x="246.7" y="218.0" width="24" height="4.0" rx="3" fill="#1f6feb"><title>Jun: 4</title></rect>
+  <text x="258.7" y="237" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#8b949e">Jun</text>
+  <rect x="289.3" y="218.0" width="24" height="4.0" rx="3" fill="#1f6feb"><title>Jul: 12</title></rect>
+  <text x="301.3" y="237" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#8b949e">Jul</text>
+  <rect x="332.0" y="216.5" width="24" height="5.5" rx="3" fill="#1f6feb"><title>Aug: 23</title></rect>
+  <text x="344.0" y="237" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#8b949e">Aug</text>
+  <rect x="374.7" y="218.0" width="24" height="4.0" rx="3" fill="#1f6feb"><title>Sep: 10</title></rect>
+  <text x="386.7" y="237" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#8b949e">Sep</text>
+  <rect x="417.3" y="218.0" width="24" height="4.0" rx="3" fill="#1f6feb"><title>Oct: 3</title></rect>
+  <text x="429.3" y="237" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#8b949e">Oct</text>
+  <rect x="460.0" y="204.6" width="24" height="17.4" rx="3" fill="#1f6feb"><title>Nov: 72</title></rect>
+  <text x="472.0" y="237" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#8b949e">Nov</text>
+  <rect x="502.7" y="217.7" width="24" height="4.3" rx="3" fill="#1f6feb"><title>Dec: 18</title></rect>
+  <text x="514.7" y="237" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#8b949e">Dec</text>
+  <text x="536" y="254" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#8b949e">updated 2026-12-30</text>
 </svg>
